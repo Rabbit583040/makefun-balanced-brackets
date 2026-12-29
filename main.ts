@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 mkdirSync("/output", { recursive: true });
-for (const file of readdirSync("/input").filter((f) => f.endsWith(".in"))) {
+for (const file of readdirSync("/input").filter((f) => f.endsWith(".in")).sort()) {
   const text = readFileSync("/input/" + file, "utf8");
   const lines = text.split("\n");
   if (lines.length && lines[lines.length - 1] === "") lines.pop();
